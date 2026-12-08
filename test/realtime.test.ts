@@ -136,6 +136,17 @@ describe('connecting', () => {
   });
 });
 
+describe('options left undefined', () => {
+  it('use the defaults, so a call client without a url still connects to the real address', async () => {
+    const urls: string[] = [];
+    const env: RealtimeEnv = { socket: (url) => (urls.push(url), new FakeSocket(url)), setTimeout: () => 1, clearTimeout: () => undefined, setInterval: () => 1, clearInterval: () => undefined, random: () => 0 };
+    const rt = new ZapiackRealtime({ getToken: async () => 'tok', url: undefined, heartbeatMs: undefined, backoffMs: undefined }, env);
+    void rt.connect().catch(() => undefined);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(urls).toEqual(['wss://rt.zapiack.com/?token=tok']);
+  });
+});
+
 describe('a refusal the server marks fatal', () => {
   it('stops it for good even when the close code cannot be read', async () => {
     const { rt, last, tick, sockets, advance } = rig();

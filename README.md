@@ -131,7 +131,9 @@ rt.onError((e) => console.warn(e.code, e.message));
 - A message that cannot be replayed because the client was away longer than the project's retention is reported as an error with code 410: reload that channel's history over REST.
 - The project can refuse a client for good (Realtime switched off, or the connection was removed in the dashboard). Then `connect` fails with code 403 and it does not retry.
 
-## Voice & Video
+## RTC
+
+> **Pilot beta.** RTC is in pilot beta, so your account needs access first: request it in the Zapiack dashboard under **RTC**. Until you are approved, creating a room, starting a call or minting a token fails with HTTP 403 and the error code `calls_pilot_access_required`.
 
 Audio, video and screen sharing in a room: a 1:1 call, a group, or a live room with a stage and an audience. It is its own import, so apps that only use push or messaging do not download the media code.
 

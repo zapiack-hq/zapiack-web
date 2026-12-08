@@ -158,7 +158,7 @@ export class ZapiackRealtime {
     private readonly now: () => number = Date.now,
   ) {
     if (typeof options?.getToken !== 'function') throw new ZapiackRealtimeError('getToken is required: a function that asks your server for a token.');
-    this.o = { url: DEFAULT_REALTIME_URL, heartbeatMs: 25_000, backoffMs: { min: 1000, max: 30_000 }, ackTimeoutMs: 10_000, ...options };
+    this.o = { url: DEFAULT_REALTIME_URL, heartbeatMs: 25_000, backoffMs: { min: 1000, max: 30_000 }, ackTimeoutMs: 10_000, ...(Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)) as unknown as RealtimeOptions) };
   }
 
   get state(): RealtimeState {

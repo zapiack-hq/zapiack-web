@@ -42,6 +42,8 @@ interface PushPayload {
   title?: string;
   body?: string;
   image?: string;
+  /** The small picture beside the text. */
+  icon?: string;
   tag?: string;
   data?: Record<string, unknown>;
   actions?: Array<{ action: string; title: string }>;
@@ -98,6 +100,7 @@ export function registerHandlers(scope: SwScope, deps: SwDeps): void {
         await scope.registration.showNotification(payload.title, {
           body: payload.body,
           ...(payload.image ? { image: payload.image } : {}),
+          ...(payload.icon ? { icon: payload.icon } : {}),
           ...(payload.tag ? { tag: payload.tag } : {}),
           ...(payload.actions?.length ? { actions: payload.actions } : {}),
           data: { ...(payload.data ?? {}), zapiack: block },

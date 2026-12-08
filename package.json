@@ -1,6 +1,6 @@
 {
   "name": "@zapiack/web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Push notifications for websites with Zapiack: registration, clicks and what happens after a tap.",
   "license": "MIT",
   "author": "Zapiack <support@zapiack.com>",
